@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ── GLOBAL VARIABLES ─────────────────────────────────────── */
+:root {
+  --bg-base:       #0B0F12;
+  --bg-card:       #0F1419;
+  --bg-input:      #080B0E;
+  --bg-hover:      #141A21;
+  --border:        #1E262F;
+  --border-bright: #2A3540;
+
+  --critical:  #FF3B30;
+  --warning:   #FFCC00;
+  --secure:    #34C759;
+  --accent:    #00A3FF;
+  --accent-dim:#0066A0;
+
+  --text-primary:   #E8EDF2;
+  --text-secondary: #8A9BAD;
+  --text-muted:     #3D4F5C;
+  --text-mono:      #00A3FF;
+}
+
+/* ── RESET ────────────────────────────────────────────────── */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── BODY + BLUEPRINT GRID ────────────────────────────────── */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+
+  /* Blueprint grid overlay */
+  background-image:
+    linear-gradient(rgba(0,163,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,163,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* ── INPUTS ───────────────────────────────────────────────── */
+input, textarea, select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  padding: 10px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(0,163,255,0.15);
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+/* ── PULSE ANIMATION ──────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+.pulse { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+/* ── SCAN PROGRESS ANIMATION ──────────────────────────────── */
+@keyframes scan-bar {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── TERMINAL BLINK ───────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── ROW HOVER GLOW ───────────────────────────────────────── */
+.table-row-hover:hover {
+  background: rgba(0,163,255,0.04) !important;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ── SEVERITY BORDER ANCHORS ──────────────────────────────── */
+.finding-critical { border-left: 3px solid var(--critical); }
+.finding-high     { border-left: 3px solid #FF6B35; }
+.finding-medium   { border-left: 3px solid var(--warning); }
+.finding-low      { border-left: 3px solid var(--secure); }
+
+/* ── NEON GLOW EFFECTS ────────────────────────────────────── */
+.glow-accent   { box-shadow: 0 0 8px rgba(0,163,255,0.3); }
+.glow-critical { box-shadow: 0 0 8px rgba(255,59,48,0.4); }
+.glow-secure   { box-shadow: 0 0 8px rgba(52,199,89,0.3); }

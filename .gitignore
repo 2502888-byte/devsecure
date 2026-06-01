@@ -1,0 +1,26 @@
+# Dependency folders
+frontend/node_modules/
+backend/node_modules/
+node_modules/
+
+# Local database file, journal files, and wal/shm logs
+backend/*.db
+backend/*.db-journal
+backend/*.db-shm
+backend/*.db-wal
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Environment secrets
+backend/.env
+.env
+.env.local
+
+# Caches and builds
+backend/uploads/*
+!backend/uploads/.gitkeep
+frontend/dist/
+frontend/build/
+.DS_Store
